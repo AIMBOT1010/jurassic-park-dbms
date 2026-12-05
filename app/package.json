@@ -1,0 +1,14 @@
+{
+  "name": "jurassic-park-dbms",
+  "version": "1.0.0",
+  "description": "Jurassic World - Dinosaur Park Management System (DBMS project)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.22.3",
+    "mysql2": "^3.26.0"
+  }
+}
