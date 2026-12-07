@@ -7,13 +7,19 @@ const mysql   = require('mysql2/promise');
 const path    = require('path');
 
 const pool = mysql.createPool({
-  host:     process.env.DB_HOST     || 'localhost',
-  port:     process.env.DB_PORT     || 3306,
-  user:     process.env.DB_USER     || 'root',
+  host: process.env.DB_HOST || 'localhost',
+  port: Number(process.env.DB_PORT || 3306),
+  user: process.env.DB_USER || 'root',
   password: process.env.DB_PASSWORD || '',
-  database: process.env.DB_NAME     || 'jurassic_park',
-  dateStrings: true,            // return DATE / DATETIME as plain strings
-  decimalNumbers: true,         // return DECIMAL as numbers
+  database: process.env.DB_NAME || 'jurassic_park',
+
+  ssl: process.env.DB_HOST
+    ? { minVersion: 'TLSv1.2' }
+    : undefined,
+
+  allowPublicKeyRetrieval: true,
+  dateStrings: true,
+  decimalNumbers: true,
   connectionLimit: 10
 });
 
