@@ -427,13 +427,14 @@ app.put('/api/incidents/:id/status', h(async (req, res) => {
 // Reports
 const REPORTS = {
   'revenue-by-month': `
-    SELECT DATE_FORMAT(visit_date,'%Y-%m') AS month,
-           COUNT(*) AS bookings,
-           SUM(num_tickets) AS tickets_sold,
-           SUM(total_amount) AS revenue
+    SELECT
+      DATE_FORMAT(visit_date, '%Y-%m') AS month,
+      COUNT(*) AS bookings,
+      SUM(num_tickets) AS tickets_sold,
+      SUM(total_amount) AS revenue
     FROM booking
-    WHERE status='Completed'
-    GROUP BY month
+    WHERE status IN ('Confirmed', 'Completed')
+    GROUP BY DATE_FORMAT(visit_date, '%Y-%m')
     ORDER BY month
   `,
 

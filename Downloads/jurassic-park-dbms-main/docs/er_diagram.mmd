@@ -1,0 +1,148 @@
+erDiagram
+    SPECIES {
+        int species_id PK
+        varchar common_name UK
+        varchar scientific_name UK
+        enum diet_type
+        enum period
+        tinyint danger_level
+        decimal avg_adult_weight_kg
+    }
+    ENCLOSURE {
+        int enclosure_id PK
+        varchar name UK
+        enum enclosure_type
+        smallint capacity
+        tinyint security_level
+        enum status
+    }
+    DINOSAUR {
+        int dino_id PK
+        varchar name UK
+        int species_id FK
+        int enclosure_id FK
+        int breeding_id FK "nullable"
+        enum sex
+        date birth_date
+        decimal weight_kg
+        enum health_status
+    }
+    BREEDING_RECORD {
+        int breeding_id PK
+        int sire_id FK
+        int dam_id FK
+        date mating_date
+        tinyint eggs_laid
+        tinyint eggs_hatched
+        enum status
+    }
+    FOOD_ITEM {
+        int food_id PK
+        varchar food_name UK
+        enum food_category
+        decimal cost_per_kg
+        decimal stock_kg
+        decimal reorder_level_kg
+    }
+    FEEDING_SCHEDULE {
+        int schedule_id PK
+        int species_id FK
+        int food_id FK
+        time meal_time
+        decimal quantity_kg
+    }
+    STAFF {
+        int staff_id PK
+        varchar first_name
+        varchar last_name
+        enum role
+        date hire_date
+        decimal salary
+        varchar email UK
+    }
+    STAFF_ASSIGNMENT {
+        int assignment_id PK
+        int staff_id FK
+        int enclosure_id FK
+        enum shift
+        enum duty
+        date start_date
+        date end_date
+    }
+    VET_RECORD {
+        int record_id PK
+        int dino_id FK
+        int vet_id FK
+        date visit_date
+        varchar diagnosis
+        enum severity
+        enum outcome
+        decimal cost
+    }
+    VISITOR {
+        int visitor_id PK
+        varchar first_name
+        varchar last_name
+        varchar email UK
+        varchar country
+        date date_of_birth
+    }
+    ATTRACTION {
+        int attraction_id PK
+        varchar name UK
+        int enclosure_id FK "nullable"
+        decimal price
+        tinyint min_age
+        smallint slot_capacity
+        enum status
+    }
+    BOOKING {
+        int booking_id PK
+        int visitor_id FK
+        date visit_date
+        enum ticket_type
+        tinyint num_tickets
+        decimal price_per_ticket
+        decimal total_amount "generated"
+        enum status
+    }
+    BOOKING_ATTRACTION {
+        int booking_id PK, FK
+        int attraction_id PK, FK
+        datetime slot_time
+        tinyint participants
+    }
+    INCIDENT {
+        int incident_id PK
+        enum incident_type
+        enum severity
+        datetime occurred_at
+        int enclosure_id FK
+        int reported_by FK
+        smallint injuries
+        enum status
+    }
+    INCIDENT_DINOSAUR {
+        int incident_id PK, FK
+        int dino_id PK, FK
+        enum involvement
+    }
+
+    SPECIES          ||--o{ DINOSAUR           : "classifies"
+    ENCLOSURE        ||--o{ DINOSAUR           : "houses"
+    BREEDING_RECORD  |o--o{ DINOSAUR           : "produces offspring"
+    DINOSAUR         ||--o{ BREEDING_RECORD    : "sire / dam of"
+    SPECIES          ||--o{ FEEDING_SCHEDULE   : "is fed by"
+    FOOD_ITEM        ||--o{ FEEDING_SCHEDULE   : "is used in"
+    STAFF            ||--o{ STAFF_ASSIGNMENT   : "works as"
+    ENCLOSURE        ||--o{ STAFF_ASSIGNMENT   : "is covered by"
+    DINOSAUR         ||--o{ VET_RECORD         : "has history"
+    STAFF            ||--o{ VET_RECORD         : "signs (vet)"
+    VISITOR          ||--o{ BOOKING            : "makes"
+    BOOKING          ||--|{ BOOKING_ATTRACTION : "reserves"
+    ATTRACTION       ||--o{ BOOKING_ATTRACTION : "is reserved in"
+    ENCLOSURE        |o--o{ ATTRACTION         : "hosts"
+    ENCLOSURE        ||--o{ INCIDENT           : "location of"
+    STAFF            ||--o{ INCIDENT           : "reports"
+    INCIDENT         ||--o{ INCIDENT_DINOSAUR  : "involves"
+    DINOSAUR         ||--o{ INCIDENT_DINOSAUR  : "is involved in"
