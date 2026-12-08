@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jurassic Park Management</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>🦖 Jurassic Park <span>Management System</span></h1>
+    <nav id="tabs">
+      <button data-tab="dashboard" class="active">Dashboard</button>
+      <button data-tab="dinosaurs">Dinosaurs</button>
+      <button data-tab="enclosures">Enclosures</button>
+      <button data-tab="medical">Medical</button>
+      <button data-tab="feeding">Feeding</button>
+      <button data-tab="bookings">Bookings</button>
+      <button data-tab="incidents">Incidents</button>
+      <button data-tab="reports">Reports</button>
+    </nav>
+  </header>
+
+  <main id="view"></main>
+
+  <dialog id="dlg">
+    <form method="dialog" id="dlgForm">
+      <h3 id="dlgTitle"></h3>
+      <div id="dlgFields"></div>
+      <p id="dlgError" class="error" hidden></p>
+      <div class="actions">
+        <button type="button" id="dlgCancel" class="ghost">Cancel</button>
+        <button type="submit" id="dlgOk">Save</button>
+      </div>
+    </form>
+  </dialog>
+  <div id="toast" hidden></div>
+  <script src="app.js"></script>
+</body>
+</html>
